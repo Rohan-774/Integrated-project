@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <!-- Basic HTML Setup -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Stations | EV Charging Platform</title>
+
+    <meta name="description" content="EV Charging Station Network & Energy Analytics Platform: station explorer, database design and energy analytics.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- Skip Navigation -->
+    <a class="skip" href="#main">Skip to content</a>
+
+
+    <!-- 1. HEADER AND NAVIGATION BAR -->
+    <header class="site-header">
+
+        <div class="wrap bar">
+
+            <!-- Website Logo -->
+            <a class="logo" href="index.html">
+                <span aria-hidden="true">⚡</span> EV Grid Analytics
+            </a>
+
+            <!-- Navigation Links -->
+            <nav aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+
+                <a href="stations.html" aria-current="page">Stations</a>
+
+                <a href="database.html">Database</a>
+
+                <a href="analysis.html">Analysis</a>
+
+                <a href="team.html">Team</a>
+
+            </nav>
+
+            <!-- Dark Mode Button -->
+            <button
+                id="themeToggle"
+                class="btn small ghost"
+                type="button"
+                aria-label="Toggle dark mode">
+
+                🌙 Dark
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- 2. MAIN CONTENT -->
+    <main id="main" class="wrap">
+
+        <!-- Page Introduction -->
+        <h1>Find a charging station</h1>
+
+        <p class="lead">
+            Search by name, filter by city or charger type,
+            then send a booking request.
+        </p>
+
+
+        <!-- 3. STATION SEARCH AND FILTER SECTION -->
+        <section aria-labelledby="f">
+
+            <h2 id="f" class="sr">Filters</h2>
+
+            <div class="filters">
+
+                <!-- Search Station -->
+                <label>
+                    Search
+
+                    <input
+                        id="search"
+                        type="search"
+                        placeholder="e.g. Tech Park">
+                </label>
+
+
+                <!-- City Filter -->
+                <label>
+                    City
+
+                    <select id="cityFilter">
+
+                        <option value="">All cities</option>
+                        <option>Ahmedabad</option>
+                        <option>Bengaluru</option>
+                        <option>Hyderabad</option>
+                        <option>Mumbai</option>
+                        <option>Nagpur</option>
+                        <option>Nashik</option>
+                        <option>Pune</option>
+                        <option>Solapur</option>
+
+                    </select>
+                </label>
+
+
+                <!-- Charger Type Filter -->
+                <label>
+                    Charger type
+
+                    <select id="typeFilter">
+
+                        <option value="">All types</option>
+                        <option>AC Slow</option>
+                        <option>DC Fast</option>
+                        <option>DC Ultra-Fast</option>
+
+                    </select>
+                </label>
+
+
+                <!-- Sorting Options -->
+                <label>
+                    Sort by
+
+                    <select id="sortBy">
+
+                        <option value="sessions">Most used</option>
+                        <option value="power">Fastest charger</option>
+                        <option value="name">Name A to Z</option>
+
+                    </select>
+                </label>
+
+            </div>
+
+
+            <!-- Search Result Count -->
+            <p id="resultCount" role="status" class="note"></p>
+
+
+            <!-- 4. STATION DETAILS TABLE -->
+            <div class="table-wrap">
+
+                <table id="stationTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">Station</th>
+                            <th scope="col">City</th>
+                            <th scope="col">Operator</th>
+                            <th scope="col">Charger</th>
+                            <th scope="col">kW</th>
+                            <th scope="col">Ports</th>
+                            <th scope="col">Sessions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+                        <!-- Station data is loaded using JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- 5. BOOKING REQUEST SECTION -->
+        <section aria-labelledby="b">
+
+            <h2 id="b">Request a booking</h2>
+
+            <form
+                id="bookingForm"
+                novalidate
+                class="card form">
+
+
+                <!-- User Full Name -->
+                <label>
+
+                    Full name
+
+                    <input
+                        id="bName"
+                        type="text"
+                        autocomplete="name">
+
+                    <span class="err" id="eName"></span>
+
+                </label>
+
+
+                <!-- User Email -->
+                <label>
+
+                    Email
+
+                    <input
+                        id="bEmail"
+                        type="email"
+                        autocomplete="email">
+
+                    <span class="err" id="eEmail"></span>
+
+                </label>
+
+
+                <!-- Select Charging Station -->
+                <label>
+
+                    Station
+
+                    <select id="bStation">
+
+                        <option value="">Choose a station</option>
+
+                    </select>
+
+                    <span class="err" id="eStation"></span>
+
+                </label>
+
+
+                <!-- Booking Date and Time -->
+                <label>
+
+                    Date and time
+
+                    <input
+                        id="bWhen"
+                        type="datetime-local">
+
+                    <span class="err" id="eWhen"></span>
+
+                </label>
+
+
+                <!-- Submit Booking -->
+                <button class="btn" type="submit">
+                    Send booking request
+                </button>
+
+            </form>
+
+
+            <!-- Booking Information -->
+            <p class="note">
+
+                This site is static, so requests are kept in this page only.
+                In the full version a Flask API would store them in the
+                <code>booking_request</code> table.
+
+            </p>
+
+
+            <!-- 6. DISPLAY BOOKING REQUESTS -->
+            <h3>Your requests this visit</h3>
+
+            <ul id="requests" class="reqs">
+
+                <li class="empty">
+                    No requests yet. Fill in the form above.
+                </li>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+
+    <!-- 7. FOOTER SECTION -->
+    <footer class="site-footer">
+
+        <div class="wrap">
+
+            <p>
+                EV Charging Station Network & Energy Analytics Platform ·
+                Integrated project for FSD-1, DBMS and EDA ·
+                MIT-VPU Solapur · 2026
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- 8. JAVASCRIPT FILES -->
+    <script src="js/data.js"></script>
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
