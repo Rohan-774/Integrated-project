@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Home | EV Charging Platform</title>
+
+<meta name="description" content="EV Charging Station Network & Energy Analytics Platform: station explorer, database design and energy analytics.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- NAVIGATION BAR -->
+<header class="site-header">
+<div class="wrap bar">
+
+<a class="logo" href="index.html">
+<span aria-hidden="true">⚡</span> EV Grid Analytics
+</a>
+
+<nav aria-label="Main navigation">
+<a href="index.html" aria-current="page">Home</a>
+<a href="stations.html">Stations</a>
+<a href="database.html">Database</a>
+<a href="analysis.html">Analysis</a>
+<a href="team.html">Team</a>
+</nav>
+
+<button id="themeToggle" class="btn small ghost" type="button" aria-label="Toggle dark mode">
+🌙 Dark
+</button>
+
+</div>
+</header>
+
+<main id="main" class="wrap">
+
+<!-- 1. PROJECT INTRODUCTION -->
+<section class="hero">
+
+<div>
+
+<h1>EV Charging Station Network & Energy Analytics Platform</h1>
+
+<p class="lead">
+Explore charging stations, book a slot, and see when and where the network is under pressure.
+</p>
+
+<p>
+<a class="btn" href="stations.html">Find a station</a>
+<a class="btn ghost" href="analysis.html">See the analysis</a>
+</p>
+
+</div>
+
+<!-- CHARGING SESSION CHART -->
+<figure class="hours" aria-label="Charging sessions by hour of day">
+
+<div class="hbars">
+
+<div class="hb" style="height:10%" title="00:00, 22 sessions"></div>
+<div class="hb" style="height:8%" title="01:00, 17 sessions"></div>
+<div class="hb" style="height:8%" title="02:00, 18 sessions"></div>
+<div class="hb" style="height:7%" title="03:00, 16 sessions"></div>
+<div class="hb" style="height:8%" title="04:00, 18 sessions"></div>
+<div class="hb" style="height:10%" title="05:00, 22 sessions"></div>
+<div class="hb" style="height:23%" title="06:00, 52 sessions"></div>
+<div class="hb" style="height:64%" title="07:00, 142 sessions"></div>
+<div class="hb pk" style="height:94%" title="08:00, 209 sessions"></div>
+<div class="hb pk" style="height:100%" title="09:00, 222 sessions"></div>
+<div class="hb" style="height:65%" title="10:00, 145 sessions"></div>
+<div class="hb" style="height:25%" title="11:00, 56 sessions"></div>
+<div class="hb" style="height:12%" title="12:00, 26 sessions"></div>
+<div class="hb" style="height:8%" title="13:00, 17 sessions"></div>
+<div class="hb" style="height:9%" title="14:00, 21 sessions"></div>
+<div class="hb" style="height:20%" title="15:00, 44 sessions"></div>
+<div class="hb" style="height:35%" title="16:00, 77 sessions"></div>
+<div class="hb pk" style="height:69%" title="17:00, 153 sessions"></div>
+<div class="hb pk" style="height:100%" title="18:00, 221 sessions"></div>
+<div class="hb pk" style="height:100%" title="19:00, 222 sessions"></div>
+<div class="hb" style="height:65%" title="20:00, 144 sessions"></div>
+<div class="hb" style="height:37%" title="21:00, 82 sessions"></div>
+<div class="hb" style="height:14%" title="22:00, 30 sessions"></div>
+<div class="hb" style="height:11%" title="23:00, 24 sessions"></div>
+
+</div>
+
+<div class="hlab">
+<span>00:00</span>
+<span>12:00</span>
+<span>23:00</span>
+</div>
+
+<figcaption>
+Sessions by hour. Amber bars are the five busiest hours, taken from this project's own data.
+</figcaption>
+
+</figure>
+
+</section>
+
+<!-- 2. PROJECT STATISTICS -->
+<section aria-labelledby="stats">
+
+<h2 id="stats">The network at a glance</h2>
+
+<div class="stats">
+
+<div class="stat">
+<b data-count="32">32</b>
+<span>stations</span>
+</div>
+
+<div class="stat">
+<b data-count="8">8</b>
+<span>cities</span>
+</div>
+
+<div class="stat">
+<b data-count="2000">2,000</b>
+<span>charging sessions</span>
+</div>
+
+<div class="stat">
+<b>20,790</b>
+<span>kWh delivered</span>
+</div>
+
+</div>
+</section>
+
+<!-- 3. PROBLEM STATEMENT -->
+<section aria-labelledby="prob">
+
+<h2 id="prob">Problem statement</h2>
+
+<p>
+The increasing adoption of electric vehicles has created a need for efficient charging station management, reduced waiting times, and better energy demand planning. This project builds a data-driven web application that helps users explore EV charging stations and lets administrators analyse charging patterns, energy consumption, peak demand hours and station utilisation.
+</p>
+
+</section>
+
+<!-- 4. COURSE INTEGRATION -->
+<section aria-labelledby="three">
+
+<h2 id="three">How the three courses fit together</h2>
+
+<div class="grid3">
+
+<article class="card">
+
+<h3>Full Stack Development I</h3>
+
+<p>
+This website: station search, a booking-request form with validation, and the pages that present the database and analysis work.
+</p>
+
+</article>
+
+<article class="card">
+
+<h3>Database Management Systems</h3>
+
+<p>
+A normalised MySQL database of 8 tables with an ER diagram, constraints, sample data and 7 SQL queries.
+<a href="database.html">See the Database page</a>.
+</p>
+
+</article>
+
+<article class="card">
+
+<h3>EDA &amp; Data Visualization</h3>
+
+<p>
+Cleaning and analysis of 2,000 sessions in Python with 6 charts and written insights.
+<a href="analysis.html">See the Analysis page</a>.
+</p>
+
+</article>
+
+</div>
+</section>
+
+<!-- 5. PROJECT TEAM -->
+<section aria-labelledby="team">
+
+<h2 id="team">Our Project Team</h2>
+
+<p class="lead">
+Meet the team members behind the EV Charging Station Network & Energy Analytics Platform.
+</p>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th scope="col">Sr. No.</th>
+<th scope="col">Team Member</th>
+<th scope="col">Roll Number</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1</td>
+<td>Shrisha Patil</td>
+<td>SCFU125093</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Rohan Battu</td>
+<td>SCFU125099</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p class="note">
+Programme: B.Tech CSE · Semester 3 · MIT Vishwaprayag University, Solapur
+</p>
+
+</section>
+
+</main>
+
+<!-- 6. FOOTER -->
+<footer class="site-footer">
+
+<div class="wrap">
+
+<p>
+EV Charging Station Network & Energy Analytics Platform ·
+Integrated project for FSD-1, DBMS and EDA ·
+MIT-VPU Solapur · 2026
+</p>
+
+</div>
+
+</footer>
+
+<!-- JAVASCRIPT FILES -->
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
